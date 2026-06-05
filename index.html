@@ -34,7 +34,7 @@
   /* HEADER */
   .header{
     position:sticky;top:0;z-index:100;
-    background:rgba(5,8,16,0.92);backdrop-filter:blur(20px);
+    background:rgba(5,8,16,0.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
     border-bottom:1px solid var(--border);
     padding:0 2rem;
   }
@@ -47,12 +47,12 @@
     font-family:'JetBrains Mono',monospace;
     font-size:1.1rem;font-weight:700;
     background:linear-gradient(135deg,var(--accent),var(--accent3));
-    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     white-space:nowrap;
   }
   .nav-tabs{
     display:flex;gap:0.25rem;overflow-x:auto;
-    scrollbar-width:none;flex:1;
+    flex:1;
   }
   .nav-tabs::-webkit-scrollbar{display:none}
   .tab{
@@ -88,7 +88,7 @@
     font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.1;
     margin-bottom:1rem;
     background:linear-gradient(135deg,#e2e8f0 0%,var(--accent) 40%,var(--accent3) 70%,var(--pink) 100%);
-    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   }
   .hero p{color:var(--text2);font-size:1rem;max-width:600px;margin:0 auto 2rem;line-height:1.6}
   .stats{
@@ -98,7 +98,7 @@
   .stat{text-align:center}
   .stat-num{font-size:2rem;font-weight:700;font-family:'JetBrains Mono',monospace;
     background:linear-gradient(135deg,var(--accent),var(--green));
-    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .stat-label{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-top:0.25rem}
 
   /* SEARCH */
@@ -260,6 +260,66 @@
   }
   .stack-layer:hover{border-color:var(--accent);color:var(--accent)}
   .arrow{color:var(--text3);font-size:0.8rem}
+  .stack-panel{
+    background:var(--bg2);border:1px solid var(--border);
+    border-radius:16px;padding:1.5rem;margin-bottom:2rem;
+  }
+  .stack-kicker{
+    font-size:0.75rem;color:var(--text3);
+    font-family:'JetBrains Mono',monospace;text-transform:uppercase;
+    letter-spacing:0.1em;margin-bottom:1rem;
+  }
+  .stack-flow{display:flex;flex-direction:column;gap:0.5rem}
+  .stack-clickable{
+    width:100%;text-align:left;font:inherit;color:inherit;
+    border-radius:10px;padding:1rem 1.5rem;cursor:pointer;
+    display:flex;align-items:center;gap:1rem;transition:all 0.2s;
+  }
+  .stack-clickable:hover{border-color:var(--hover-border)}
+  .mern-react{
+    --hover-border:#06b6d4;
+    background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(6,182,212,0.05));
+    border:1px solid rgba(6,182,212,0.3);
+  }
+  .mern-express{
+    --hover-border:#10b981;
+    background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05));
+    border:1px solid rgba(16,185,129,0.3);
+  }
+  .mern-mongo{
+    --hover-border:#34d399;
+    background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(52,211,153,0.05));
+    border:1px solid rgba(52,211,153,0.3);
+  }
+  .stack-icon{font-size:1.5rem}
+  .stack-title{font-weight:600}
+  .stack-title.react{color:#06b6d4}
+  .stack-title.express{color:#10b981}
+  .stack-title.mongo{color:#34d399}
+  .stack-desc{font-size:0.75rem;color:var(--text2)}
+  .stack-port{
+    margin-left:auto;font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;color:var(--text3);
+  }
+  .stack-connector{text-align:center;font-size:0.8rem;color:var(--text3)}
+  .stack-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:1rem;margin-bottom:2rem;
+  }
+  .stack-card{
+    --hover-border:#6EE7B7;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s;
+    display:block;
+  }
+  .stack-card:hover{border-color:var(--hover-border)}
+  .stack-card.red{--hover-border:#F87171}
+  .stack-card.purple{--hover-border:#A78BFA}
+  .stack-card.coral{--hover-border:#FC8181}
+  .stack-card.cyan{--hover-border:#67E8F9}
+  .stack-card-icon{font-size:1.2rem;margin-bottom:0.5rem}
+  .stack-card-title{font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;color:var(--text)}
+  .stack-card-desc{font-size:0.75rem;color:var(--text3)}
 
   /* HIDDEN SECTION */
   .section[data-section]{display:none}
@@ -349,61 +409,70 @@
     <span class="section-icon">🏗️</span>
     <h2 class="section-title">Full Stack Architecture</h2>
   </div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:2rem">
-    <div style="font-size:0.75rem;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem">MERN Stack — Click any layer</div>
-    <div style="display:flex;flex-direction:column;gap:0.5rem">
-      <div onclick="openLink('https://react.dev/learn')" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(6,182,212,0.05));border:1px solid rgba(6,182,212,0.3);border-radius:10px;padding:1rem 1.5rem;cursor:pointer;display:flex;align-items:center;gap:1rem;transition:all 0.2s" onmouseover="this.style.borderColor='#06b6d4'" onmouseout="this.style.borderColor='rgba(6,182,212,0.3)'">
-        <span style="font-size:1.5rem">⚛️</span>
-        <div><div style="font-weight:600;color:#06b6d4">React.js — Presentation Layer</div><div style="font-size:0.75rem;color:var(--text2)">Components, Hooks, Virtual DOM, JSX, State Management</div></div>
-        <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text3)">PORT :3000</span>
-      </div>
-      <div style="text-align:center;font-size:0.8rem;color:var(--text3)">⬆️ HTTP/REST/GraphQL/WebSocket ⬇️</div>
-      <div onclick="openLink('https://expressjs.com/en/starter/installing.html')" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05));border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:1rem 1.5rem;cursor:pointer;display:flex;align-items:center;gap:1rem;transition:all 0.2s" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='rgba(16,185,129,0.3)'">
-        <span style="font-size:1.5rem">🚀</span>
-        <div><div style="font-weight:600;color:#10b981">Express.js + Node.js — Application Layer</div><div style="font-size:0.75rem;color:var(--text2)">REST APIs, Middleware, Routing, Authentication, WebSockets</div></div>
-        <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text3)">PORT :5000</span>
-      </div>
-      <div style="text-align:center;font-size:0.8rem;color:var(--text3)">⬆️ Mongoose ODM / SQL ORM ⬇️</div>
-      <div onclick="openLink('https://learn.mongodb.com/')" style="background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(52,211,153,0.05));border:1px solid rgba(52,211,153,0.3);border-radius:10px;padding:1rem 1.5rem;cursor:pointer;display:flex;align-items:center;gap:1rem;transition:all 0.2s" onmouseover="this.style.borderColor='#34d399'" onmouseout="this.style.borderColor='rgba(52,211,153,0.3)'">
-        <span style="font-size:1.5rem">🍃</span>
-        <div><div style="font-weight:600;color:#34d399">MongoDB — Data Layer</div><div style="font-size:0.75rem;color:var(--text2)">Document Store, Collections, Aggregation Pipeline, Sharding, Atlas</div></div>
-        <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text3)">PORT :27017</span>
-      </div>
+  <div class="stack-panel">
+    <div class="stack-kicker">MERN Stack — Click any layer</div>
+    <div class="stack-flow">
+      <button type="button" class="stack-clickable mern-react" data-open-link="https://react.dev/learn">
+        <span class="stack-icon">⚛️</span>
+        <span>
+          <span class="stack-title react">React.js — Presentation Layer</span>
+          <span class="stack-desc">Components, Hooks, Virtual DOM, JSX, State Management</span>
+        </span>
+        <span class="stack-port">PORT :3000</span>
+      </button>
+      <div class="stack-connector">⬆️ HTTP/REST/GraphQL/WebSocket ⬇️</div>
+      <button type="button" class="stack-clickable mern-express" data-open-link="https://expressjs.com/en/starter/installing.html">
+        <span class="stack-icon">🚀</span>
+        <span>
+          <span class="stack-title express">Express.js + Node.js — Application Layer</span>
+          <span class="stack-desc">REST APIs, Middleware, Routing, Authentication, WebSockets</span>
+        </span>
+        <span class="stack-port">PORT :5000</span>
+      </button>
+      <div class="stack-connector">⬆️ Mongoose ODM / SQL ORM ⬇️</div>
+      <button type="button" class="stack-clickable mern-mongo" data-open-link="https://learn.mongodb.com/">
+        <span class="stack-icon">🍃</span>
+        <span>
+          <span class="stack-title mongo">MongoDB — Data Layer</span>
+          <span class="stack-desc">Document Store, Collections, Aggregation Pipeline, Sharding, Atlas</span>
+        </span>
+        <span class="stack-port">PORT :27017</span>
+      </button>
     </div>
   </div>
 
   <!-- Other Full Stacks -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem">
-    <div onclick="openLink('https://spring.io/guides')" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='#6EE7B7'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="font-size:1.2rem;margin-bottom:0.5rem">☕</div>
-      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem">Java Spring Boot Stack</div>
-      <div style="font-size:0.75rem;color:var(--text3)">Angular • Spring Boot • PostgreSQL • Redis</div>
-    </div>
-    <div onclick="openLink('https://docs.djangoproject.com/en/stable/intro/tutorial01/')" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='#6EE7B7'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="font-size:1.2rem;margin-bottom:0.5rem">🐍</div>
-      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem">Django Stack</div>
-      <div style="font-size:0.75rem;color:var(--text3)">React/Vue • Django REST • PostgreSQL • Celery</div>
-    </div>
-    <div onclick="openLink('https://laravel.com/docs')" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='#F87171'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="font-size:1.2rem;margin-bottom:0.5rem">🔴</div>
-      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem">LAMP / Laravel Stack</div>
-      <div style="font-size:0.75rem;color:var(--text3)">Livewire/Vue • Laravel • MySQL • Redis</div>
-    </div>
-    <div onclick="openLink('https://nextjs.org/learn')" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='#A78BFA'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="font-size:1.2rem;margin-bottom:0.5rem">▲</div>
-      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem">T3 Stack (Full TypeScript)</div>
-      <div style="font-size:0.75rem;color:var(--text3)">Next.js • tRPC • Prisma • PostgreSQL • NextAuth</div>
-    </div>
-    <div onclick="openLink('https://guides.rubyonrails.org/getting_started.html')" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='#FC8181'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="font-size:1.2rem;margin-bottom:0.5rem">💎</div>
-      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem">Ruby on Rails Stack</div>
-      <div style="font-size:0.75rem;color:var(--text3)">Hotwire/React • Rails API • PostgreSQL</div>
-    </div>
-    <div onclick="openLink('https://go.dev/learn/')" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='#67E8F9'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="font-size:1.2rem;margin-bottom:0.5rem">🐹</div>
-      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem">Go Microservices Stack</div>
-      <div style="font-size:0.75rem;color:var(--text3)">React • Go Fiber/Gin • PostgreSQL • Kafka</div>
-    </div>
+  <div class="stack-grid">
+    <button type="button" class="stack-card" data-open-link="https://spring.io/guides">
+      <span class="stack-card-icon">☕</span>
+      <span class="stack-card-title">Java Spring Boot Stack</span>
+      <span class="stack-card-desc">Angular • Spring Boot • PostgreSQL • Redis</span>
+    </button>
+    <button type="button" class="stack-card" data-open-link="https://docs.djangoproject.com/en/stable/intro/tutorial01/">
+      <span class="stack-card-icon">🐍</span>
+      <span class="stack-card-title">Django Stack</span>
+      <span class="stack-card-desc">React/Vue • Django REST • PostgreSQL • Celery</span>
+    </button>
+    <button type="button" class="stack-card red" data-open-link="https://laravel.com/docs">
+      <span class="stack-card-icon">🔴</span>
+      <span class="stack-card-title">LAMP / Laravel Stack</span>
+      <span class="stack-card-desc">Livewire/Vue • Laravel • MySQL • Redis</span>
+    </button>
+    <button type="button" class="stack-card purple" data-open-link="https://nextjs.org/learn">
+      <span class="stack-card-icon">▲</span>
+      <span class="stack-card-title">T3 Stack (Full TypeScript)</span>
+      <span class="stack-card-desc">Next.js • tRPC • Prisma • PostgreSQL • NextAuth</span>
+    </button>
+    <button type="button" class="stack-card coral" data-open-link="https://guides.rubyonrails.org/getting_started.html">
+      <span class="stack-card-icon">💎</span>
+      <span class="stack-card-title">Ruby on Rails Stack</span>
+      <span class="stack-card-desc">Hotwire/React • Rails API • PostgreSQL</span>
+    </button>
+    <button type="button" class="stack-card cyan" data-open-link="https://go.dev/learn/">
+      <span class="stack-card-icon">🐹</span>
+      <span class="stack-card-title">Go Microservices Stack</span>
+      <span class="stack-card-desc">React • Go Fiber/Gin • PostgreSQL • Kafka</span>
+    </button>
   </div>
 </div>
 
@@ -528,23 +597,23 @@ const Counter = ({initial=0}) => {
   const [count,setCount] = useState(initial);
   const inc = useCallback(()=>setCount(c=>c+1),[]);
   useEffect(()=>{document.title=\`Count: \${count}\`},[count]);
-  return <button onClick={inc}>Count: {count}</button>;
+  return ${'<'}button onClick={inc}>Count: {count}${'<'}\/button>;
 };`},
   {id:'vue',cat:'frontend',icon:'💚',name:'Vue.js',type:'Progressive Framework',desc:'Progressive framework for building UIs. Composition API, reactivity system, and Options API. Created by Evan You (ex-Google). Lightweight and approachable.',tags:['Composition API','Reactive','SFC','v-model'],tagColors:['','green','purple',''],link:'https://vuejs.org',year:2014,creator:'Evan You',license:'MIT',speed:90,adoption:80,perf:85,code:`// Vue 3 Composition API
-<script setup>
+${'<'}script setup>
 import {ref, computed, onMounted} from 'vue';
 const count = ref(0);
 const double = computed(()=> count.value * 2);
 onMounted(()=> console.log('Mounted!'));
-<\/script>
-<template>
-  <button @click="count++">{{ count }} (×2={{ double }})</button>
-</template>`},
+${'<'}\/script>
+${'<'}template>
+  ${'<'}button @click="count++">{{ count }} (×2={{ double }})${'<'}\/button>
+${'<'}\/template>`},
   {id:'angular',cat:'frontend',icon:'🅰️',name:'Angular',type:'Full Framework',desc:'Full-featured MVC framework by Google. TypeScript-first. Dependency injection, RxJS observables, NgModules. Enterprise-grade SPA framework.',tags:['TypeScript','RxJS','DI','NgModules'],tagColors:['','green','purple','orange'],link:'https://angular.dev',year:2016,creator:'Google',license:'MIT',speed:75,adoption:75,perf:80,code:`// Angular Component
 @Component({
   selector: 'app-root',
-  template: \`<h1>{{title | uppercase}}</h1>
-    <input [(ngModel)]="title">\`
+  template: \`${'<'}h1>{{title | uppercase}}${'<'}\/h1>
+    ${'<'}input [(ngModel)]="title">\`
 })
 export class AppComponent implements OnInit {
   title = 'My App';
@@ -557,26 +626,26 @@ export default async function Home() {
   const data = await fetch('https://api.example.com/data',
     {next: {revalidate: 3600}});
   const json = await data.json();
-  return <main>{json.items.map(i=><Card key={i.id} {...i}/>)}</main>;
+  return ${'<'}main>{json.items.map(i=>${'<'}Card key={i.id} {...i}/>)}${'<'}\/main>;
 }`},
-  {id:'svelte',cat:'frontend',icon:'🔶',name:'Svelte',type:'Compiler Framework',desc:'Compiler-based framework with zero runtime overhead. Compiles components to vanilla JS. Svelte 5 introduces Runes reactive primitives.',tags:['Compiler','Runes','No VDOM','Store'],tagColors:['','green','purple','orange'],link:'https://svelte.dev',year:2016,creator:'Rich Harris',license:'MIT',speed:98,adoption:55,perf:98,code:`<!-- Svelte 5 with Runes -->
-<script>
+  {id:'svelte',cat:'frontend',icon:'🔶',name:'Svelte',type:'Compiler Framework',desc:'Compiler-based framework with zero runtime overhead. Compiles components to vanilla JS. Svelte 5 introduces Runes reactive primitives.',tags:['Compiler','Runes','No VDOM','Store'],tagColors:['','green','purple','orange'],link:'https://svelte.dev',year:2016,creator:'Rich Harris',license:'MIT',speed:98,adoption:55,perf:98,code:`${'<'}!-- Svelte 5 with Runes -->
+${'<'}script>
   let count = $state(0);
   let double = $derived(count * 2);
-<\/script>
-<button onclick={()=> count++}>
+${'<'}\/script>
+${'<'}button onclick={()=> count++}>
   {count} → doubled: {double}
-</button>
-<style> button { font-size: 1.5rem; } </style>`},
-  {id:'tailwind',cat:'frontend',icon:'🌊',name:'Tailwind CSS',type:'CSS Framework',desc:'Utility-first CSS framework. JIT compiler generates only used styles. Design tokens, responsive prefixes, dark mode, and arbitrary values.',tags:['Utility-first','JIT','Design Tokens','Responsive'],tagColors:['','green','purple','orange'],link:'https://tailwindcss.com',year:2017,creator:'Adam Wathan',license:'MIT',speed:95,adoption:88,perf:95,code:`<!-- Tailwind CSS utility classes -->
-<button class="
+${'<'}\/button>
+${'<'}style> button { font-size: 1.5rem; } ${'<'}\/style>`},
+  {id:'tailwind',cat:'frontend',icon:'🌊',name:'Tailwind CSS',type:'CSS Framework',desc:'Utility-first CSS framework. JIT compiler generates only used styles. Design tokens, responsive prefixes, dark mode, and arbitrary values.',tags:['Utility-first','JIT','Design Tokens','Responsive'],tagColors:['','green','purple','orange'],link:'https://tailwindcss.com',year:2017,creator:'Adam Wathan',license:'MIT',speed:95,adoption:88,perf:95,code:`${'<'}!-- Tailwind CSS utility classes -->
+${'<'}button class="
   px-6 py-3 rounded-xl font-semibold text-sm
   bg-gradient-to-r from-blue-500 to-purple-600
   text-white shadow-lg shadow-blue-500/25
   hover:scale-105 hover:shadow-xl
   active:scale-95 transition-all duration-200
   dark:ring-1 dark:ring-white/10
-">Click me</button>`},
+">Click me${'<'}\/button>`},
   {id:'typescript',cat:'frontend',icon:'🔷',name:'TypeScript',type:'Typed JavaScript',desc:'Strongly-typed superset of JavaScript by Microsoft. Generics, decorators, advanced type inference, utility types, mapped types, and conditional types.',tags:['Generics','Decorators','Static Types','ESNext'],tagColors:['','green','purple','orange'],link:'https://www.typescriptlang.org',year:2012,creator:'Anders Hejlsberg / Microsoft',license:'Apache-2.0',speed:80,adoption:92,perf:85,code:`// TypeScript Advanced Types
 type DeepReadonly<T> = {
   readonly [K in keyof T]: T[K] extends object
@@ -1211,6 +1280,15 @@ function showSection(sec, btn) {
 
 // openLink polyfill
 function openLink(url) { window.open(url,'_blank','noopener,noreferrer'); }
+
+// Make visual stack cards and other data-open-link buttons clickable
+document.addEventListener('click', e => {
+  const target = e.target.closest('[data-open-link]');
+  if (target) {
+    openLink(target.dataset.openLink);
+    return;
+  }
+});
 
 // Animate bars on expand
 document.addEventListener('click', e=>{
